@@ -1,5 +1,10 @@
 class Phone:
-    price = 100
+    
+    def __init__(self, color, number):
+        self.color = color
+        self.number = number
+
+
     def open(self):
         print("打开手机")
 
@@ -13,12 +18,15 @@ class Phone:
         print(f"我的价格是{self.price}")
 
     def __str__(self):
-        return "其实我是假的"
+        return f'我是一个手机，我的属性:\n颜色：{self.color}, 数量：{self.number}'
 
-# for i in range(24):
-    # name = 'a' + i
+    def __del__(self):
+        print(f'{self}被删除了')
 
-a = Phone()
-a.price = 998
-a.how()
-print(f"{a}")
+
+a = Phone("蓝色", 4)
+b = Phone("红色", 6)
+print(a)
+print(b)
+
+
